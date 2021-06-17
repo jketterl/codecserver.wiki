@@ -29,6 +29,6 @@ To be able to use any serial devices (e.g. the tty created by your AMBE USB stic
 docker run --device /dev/ttyUSB0 jketterl/codecserver:latest
 ```
 
-The device will have the same name inside the container.
+The device `/dev/ttyUSB0` will now be available inside the container.
 
 You will also need to tell the codecserver where to find the device in the configuration. The default configuration has an example that is commented out.
