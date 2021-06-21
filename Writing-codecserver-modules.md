@@ -26,7 +26,7 @@ This method should build a new `Device` instance from the configuration it is pa
 
 This method should can optionally receive driver-wide configuration, if present in the configuration file. The default implementation is to ignore the configuration.
 
-# `Device`
+# The `Device` class
 
 A `Device` is an abstract concept and does not necessarily correlate to an actual physical device. A device can handle any number of codecs and sessions in parallel, but a single device must correlate to a single configuration section.
 
@@ -38,7 +38,7 @@ This method must return the identifier strings of the codes this device can hand
 
 This method will be called whenever a new client request is received (and hasn't been handled by any preceding device). When this method is called, the class should take any necessary preparatory steps to determine whether or not it can handle the request. If the device cannot handle this request for any reason, it must return a `nullptr`, otherwise it should return a corresponding `Session` that will receive the client data.
 
-# `Session`
+# The `Session` class
 
 A session object describes an ongoing decoding and/or encoding process, as negotiated in `startSession()`. Any data received by the client will be dispatched here. Any data to be dispatched to the client will be received here.
 
