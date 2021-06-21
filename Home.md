@@ -1,1 +1,1 @@
-Welcome to the codecserver wiki! Please check the sidebar :arrow_right: for the available documentation pages.
+Welcome to the codecserver wiki! Please check the sidebar for the available documentation :arrow_right:
