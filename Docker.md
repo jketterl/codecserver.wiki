@@ -8,7 +8,7 @@ The codecserver configfile is `/etc/codecserver/codecserver.conf.d` in the conta
 
 ```
 docker volume create codecserver-config
-docker run -f codecserver-config:/etc/codecserver jketterl/codecserver:latest
+docker run -v codecserver-config:/etc/codecserver jketterl/codecserver:latest
 ```
 
 # Networking
