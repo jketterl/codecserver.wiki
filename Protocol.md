@@ -1,10 +1,10 @@
 # Protocol
 
-## Communicating with a `codec-server`
+## Communicating with a `codecserver`
 
 ### Message wire format
 
-[Protobuf](https://developers.google.com/protocol-buffers/) is used for serialization. The `.proto` files can be found in [`src/lib/proto`](https://github.com/jketterl/codecserver/blob/develop/src/lib/proto).
+[Protobuf](https://developers.google.com/protocol-buffers/) is used for serialization. The `.proto` files can be found in [`src/lib/proto`](https://github.com/jketterl/codecserver/blob/develop/src/lib/proto). They are also installed into the system includes folder (`${PREFIX}/include/codecserver/proto/`), and they are also available in the package `libcodecserver-dev` from the OpenWebRX [Debian](https://www.openwebrx.de/download/debian.php) and [Ubuntu](https://www.openwebrx.de/download/ubuntu.php) repositories.
 
 Messages on the wire are preceded by an unsigned integer in [Protobuf Varint](https://developers.google.com/protocol-buffers/docs/encoding#varints) encoding. This indicates the length of the following message.
 
@@ -28,7 +28,7 @@ Connect to the server, either over TCP or over UNIX domain sockets. Check the `c
 
 ### Setup
 
-When connecting, the server will send you a `Handshake` message. You can use the `serverVersion` to ensure you have a compatible implementation.
+When connecting, the server will send you a `Handshake` message. You can use the `protocolVersion` to ensure you have a compatible implementation.
 
 To check if the server has support for the codec you want to use, send a `Check` message. If the codec is supported, you will received a `Response` message with `Status: OK`. You can also immediately try to start a session with a codec and see if that is successful, `Check` is mostly meant as a stand-alone message to see what codecs are supported.
 
